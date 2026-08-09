@@ -1,21 +1,36 @@
-import { Inter } from "next/font/google";
-import "../styles/globals.css";
-import Navbar from "@/components/Navbar";
+import { Syne, Source_Sans_3, IBM_Plex_Mono } from 'next/font/google';
+import '../styles/globals.css';
 
-const inter = Inter({ subsets: ["latin"] });
+const display = Syne({
+    subsets: ['latin'],
+    variable: '--font-display',
+    weight: ['500', '600', '700', '800'],
+});
+
+const body = Source_Sans_3({
+    subsets: ['latin'],
+    variable: '--font-body',
+    weight: ['400', '500', '600', '700'],
+});
+
+const mono = IBM_Plex_Mono({
+    subsets: ['latin'],
+    variable: '--font-mono',
+    weight: ['400', '500'],
+});
 
 export const metadata = {
-  title: "Kaicheng",
-  description: "Portfolio of Kaicheng",
+    title: 'Kaicheng Ouyang',
+    description:
+        'Software engineer building mobile systems, computer vision research, product, and robotics.',
 };
 
 export default function RootLayout({ children }) {
-  return (
-    <html lang="en">
-      <body className={inter.className}>
-      <Navbar />
-        {children}
-      </body>
-    </html>
-  );
+    return (
+        <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
+            <body className="min-h-screen bg-void font-body text-paper antialiased">
+                {children}
+            </body>
+        </html>
+    );
 }

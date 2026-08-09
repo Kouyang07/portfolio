@@ -1,120 +1,105 @@
-import { useState, useEffect } from 'react';
+'use client'
+
 import Image from 'next/image';
-import { motion, useAnimation } from 'framer-motion';
-import { useInView } from "react-intersection-observer";
-import { containerVariants } from "@/components/home/animationVariants";
+import Link from 'next/link';
+import { motion, useReducedMotion } from 'framer-motion';
+import { notableProjects } from '@/data/projectsData';
 
-const projects = [
-    {
-        id: 1,
-        title: 'Portfolio Website',
-        description: 'An interactive portfolio built with Next.js, Framer Motion, and Tailwind CSS to showcase projects.',
-        image: '/projects/portfolio.png',
-        url: 'https://kouyang.dev/'
-    },
-    {
-        id: 2,
-        title: 'Badminton Player Localization',
-        description: 'A computer vision system that extracts real-world player coordinates from video footage using Python and OpenCV.',
-        image: '/projects/bplfmv.png',
-        url: 'https://github.com/Kouyang07/BSAFMV'
-    },
-    {
-        id: 3,
-        title: 'Burble E-Commerce',
-        description: 'A full-stack e-commerce website using Next.js for frontend and Java Spring Boot for backend.',
-        image: '/projects/burble-ecommerce.png',
-        url: 'https://www.burble.world/'
-    },
-    {
-        id: 4,
-        title: 'FRC Robotics Codebase',
-        description: 'An innovative FRC robotics codebase integrating computer vision, autonomous control, and real-time logging.',
-        image: '/projects/robotics.png',
-        url: 'https://github.com/WheatleyRobotics/'
-    }
-];
-
-const ProjectShowcase = () => {
-    const controls = useAnimation();
-    const [ref, inView] = useInView({ threshold: 0.1, triggerOnce: false });
-
-    useEffect(() => {
-        if (inView) {
-            controls.start('visible');
-        }
-    }, [controls, inView]);
+function ProjectCard({ project, index }) {
+    const prefersReducedMotion = useReducedMotion();
 
     return (
-        <section className="pt-20 pb-24 px-6 lg:px-12 relative overflow-hidden bg-black mt-32 rounded-2xl">
-            <motion.div
-                className="absolute inset-0 bg-gradient-to-br from-blue-900/20 to-purple-900/20 z-0"
-                animate={{ backgroundPosition: ['0% 0%', '100% 100%'] }}
-                transition={{ repeat: Infinity, repeatType: 'reverse', duration: 20, ease: 'linear' }}
-            />
-
-            <div className="max-w-7xl mx-auto relative z-20">
-                <motion.div ref={ref} initial="hidden" animate={controls} variants={containerVariants}>
-                    <div className="mb-16 text-center">
-                        <h2 className="text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 mb-4">
-                            Featured Projects
-                        </h2>
-                        <p className="text-lg text-cyan-300 max-w-3xl mx-auto leading-relaxed">
-                            A collection of my most impactful projects across AI, robotics, and software development.
-                        </p>
+        <motion.article
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15, margin: '0px 0px -24px 0px' }}
+            transition={{
+                duration: 0.55,
+                delay: Math.min(index * 0.04, 0.12),
+                ease: [0.22, 1, 0.36, 1],
+            }}
+            className="border-t border-rule py-10 sm:py-12"
+        >
+            <div
+                className={`grid gap-8 ${
+                    project.image ? 'lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12' : ''
+                }`}
+            >
+                {project.image && (
+                    <div className="relative aspect-[16/10] overflow-hidden bg-plate sm:aspect-[16/9] lg:aspect-auto lg:min-h-[260px]">
+                        <Image
+                            src={project.image}
+                            alt={project.name}
+                            fill
+                            sizes="(max-width: 1024px) 100vw, 40vw"
+                            className="object-cover"
+                        />
                     </div>
+                )}
 
-                    {/* Projects Grid */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-                        {projects.map((project) => (
-                            <motion.div
-                                key={project.id}
-                                className="group relative bg-gray-800 bg-opacity-30 backdrop-filter backdrop-blur-md rounded-xl overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105"
-                            >
-                                {/* Project Image */}
-                                <div className="relative w-full h-56 sm:h-64 overflow-hidden">
-                                    <Image
-                                        src={project.image}
-                                        alt={project.title}
-                                        layout="fill"
-                                        objectFit="cover"
-                                        className="transition-transform duration-500 group-hover:scale-110"
-                                    />
-                                    {/* View Project Button (Hidden by Default, Visible on Hover) */}
-                                    <div className="absolute inset-0 bg-black bg-opacity-30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                                        <a
-                                            href={project.url}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="bg-white text-black font-semibold px-6 py-2 rounded-full shadow-md transition-all duration-300 hover:bg-gray-200 opacity-0 group-hover:opacity-100"
-                                        >
-                                            View Project
-                                        </a>
-                                    </div>
-                                </div>
-
-                                {/* Project Details */}
-                                <div className="p-6">
-                                    <h3 className="text-2xl font-semibold text-white">{project.title}</h3>
-                                    <p className="text-cyan-300 text-md mt-2">{project.description}</p>
-                                </div>
-                            </motion.div>
-                        ))}
-                    </div>
-
-                    {/* View All Projects Button */}
-                    <div className="text-center mt-14">
-                        <a
-                            href="/projects"
-                            className="inline-block border-2 border-cyan-400 text-cyan-400 py-3 px-8 rounded-full transition-all duration-300 hover:bg-cyan-400 hover:text-black hover:shadow-lg text-lg font-semibold"
+                <div className="flex min-w-0 flex-col">
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
+                        <div>
+                            <p className="text-sm text-dust">
+                                {project.type}
+                                <span className="mx-2 text-rule">·</span>
+                                <time>{project.date}</time>
+                            </p>
+                            <h3 className="mt-2 font-display text-2xl font-semibold tracking-tight text-paper sm:text-3xl">
+                                {project.name}
+                            </h3>
+                        </div>
+                        <Link
+                            href={`/projects/${project.id}`}
+                            className="shrink-0 text-sm text-dust underline-offset-4 transition-colors hover:text-tungsten hover:underline"
                         >
-                            View All Projects
-                        </a>
+                            View
+                        </Link>
                     </div>
-                </motion.div>
+
+                    <p className="mt-4 text-sm leading-relaxed text-dust sm:text-[15px]">
+                        {project.tech.join('  ·  ')}
+                    </p>
+
+                    <ul className="mt-6 space-y-2.5">
+                        {project.highlights.map((point) => (
+                            <li
+                                key={point}
+                                className="text-sm leading-relaxed text-paper/70 sm:text-base"
+                            >
+                                {point}
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            </div>
+        </motion.article>
+    );
+}
+
+export default function ProjectShowcase() {
+    return (
+        <section id="projects" className="w-full scroll-mt-6 px-6 pb-20 pt-4 sm:px-10 lg:px-16">
+            <div className="mx-auto max-w-4xl">
+                <motion.header
+                    initial={{ opacity: 0, y: 14 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.5 }}
+                    transition={{ duration: 0.45 }}
+                    className="mb-2"
+                >
+                    <h2 className="font-display text-2xl font-semibold tracking-tight text-paper sm:text-3xl">
+                        Notable projects
+                    </h2>
+                </motion.header>
+
+                <div>
+                    {notableProjects.map((project, index) => (
+                        <ProjectCard key={project.id} project={project} index={index} />
+                    ))}
+                    <div className="border-t border-rule" aria-hidden />
+                </div>
             </div>
         </section>
     );
-};
-
-export default ProjectShowcase;
+}
