@@ -3,9 +3,9 @@
 import { motion, useReducedMotion } from 'framer-motion';
 
 const focuses = [
-    'End-to-end product — mobile and web that ship',
-    'Applied ML & vision — research that becomes systems',
-    'Real-time control — robotics under match pressure',
+    'E2E product — mobile & web apps',
+    'Research — innovation in CV and LLMs',
+    'Control System — motor and subsystem control',
 ];
 
 export default function About() {
@@ -64,21 +64,21 @@ export default function About() {
                             <div className="flex flex-wrap gap-x-3 gap-y-1">
                                 <dt className="text-dust">Education</dt>
                                 <dd className="text-paper/80">
-                                    B.S. Computer Science · University Name · 2025
+                                    B.S.E. Computer Science & Mathematics · University of Michigan
                                 </dd>
                             </div>
                             <div className="flex flex-wrap gap-x-3 gap-y-1">
                                 <dt className="text-dust">Location</dt>
-                                <dd className="text-paper/80">Bay Area · open to remote</dd>
+                                <dd className="text-paper/80">New York · Open to remote</dd>
                             </div>
                             <div className="flex flex-wrap gap-x-3 gap-y-1">
                                 <dt className="text-dust">Contact</dt>
                                 <dd>
                                     <a
-                                        href="mailto:hello@example.com"
+                                        href="mailto:kaicheng@kouyang.dev"
                                         className="text-paper/80 underline-offset-4 transition-colors hover:text-tungsten hover:underline"
                                     >
-                                        hello@example.com
+                                        kaicheng@kouyang.dev
                                     </a>
                                 </dd>
                             </div>

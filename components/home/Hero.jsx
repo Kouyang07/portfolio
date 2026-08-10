@@ -84,7 +84,7 @@ export default function Hero() {
                         transition={{ duration: 0.5, delay: 0.4 }}
                         className="mt-6 max-w-lg text-base leading-relaxed text-dust sm:text-lg"
                     >
-                        I build end-to-end systems—from athlete mobile apps to monocular vision
+                        I like to dabble in everything—from robotics to monocular vision
                         research.
                     </motion.p>
 
