@@ -5,6 +5,8 @@ export const notableProjects = [
         type: "Application",
         date: "April 2024",
         tech: ["Expo", "TypeScript", "Supabase", "Backblaze"],
+        image: "/projects/drvn.jpg",
+        imageFit: "contain",
         summary:
             "A mobile application for athletes that uses a custom LLM pipeline to analyze weaknesses and plan goals, with social discovery powered by graph connectivity.",
         highlights: [

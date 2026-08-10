@@ -26,13 +26,13 @@ function ProjectCard({ project, index }) {
                 }`}
             >
                 {project.image && (
-                    <div className="relative aspect-[16/10] overflow-hidden bg-plate sm:aspect-[16/9] lg:aspect-auto lg:min-h-[260px]">
+                    <div className="relative aspect-[16/10] overflow-hidden bg-void sm:aspect-[5/3] lg:aspect-auto lg:min-h-[280px]">
                         <Image
                             src={project.image}
                             alt={project.name}
                             fill
                             sizes="(max-width: 1024px) 100vw, 40vw"
-                            className="object-cover"
+                            className={project.imageFit === 'contain' ? 'object-contain' : 'object-cover'}
                         />
                     </div>
                 )}
@@ -79,7 +79,7 @@ function ProjectCard({ project, index }) {
 
 export default function ProjectShowcase() {
     return (
-        <section id="projects" className="w-full scroll-mt-6 px-6 pb-20 pt-4 sm:px-10 lg:px-16">
+        <section id="projects" className="w-full scroll-mt-6 px-6 pb-20 pt-4 sm:px-10 sm:pt-6 lg:px-16">
             <div className="mx-auto max-w-4xl">
                 <motion.header
                     initial={{ opacity: 0, y: 14 }}

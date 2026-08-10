@@ -22,7 +22,7 @@ const mono = IBM_Plex_Mono({
 export const metadata = {
     title: 'Kaicheng Ouyang',
     description:
-        'Software engineer building mobile systems, computer vision research, product, and robotics.',
+        'Full-stack software engineer building mobile products, computer vision research, commerce, and robotics.',
 };
 
 export default function RootLayout({ children }) {

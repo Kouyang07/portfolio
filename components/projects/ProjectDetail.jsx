@@ -66,7 +66,9 @@ export default function ProjectDetail({ project }) {
                         initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.45, delay: 0.1 }}
-                        className="relative mt-10 aspect-[16/9] overflow-hidden bg-plate"
+                        className={`relative mt-10 overflow-hidden bg-void ${
+                            project.imageFit === 'contain' ? 'aspect-[5/3]' : 'aspect-[16/9] bg-plate'
+                        }`}
                     >
                         <Image
                             src={project.image}
@@ -74,7 +76,7 @@ export default function ProjectDetail({ project }) {
                             fill
                             priority
                             sizes="(max-width: 768px) 100vw, 672px"
-                            className="object-cover"
+                            className={project.imageFit === 'contain' ? 'object-contain' : 'object-cover'}
                         />
                     </motion.div>
                 )}
@@ -99,27 +101,6 @@ export default function ProjectDetail({ project }) {
                         </motion.section>
                     ))}
                 </div>
-
-                {project.highlights?.length > 0 && (
-                    <motion.section
-                        initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.4, delay: 0.25 }}
-                        className="mt-12 border-t border-rule pt-10"
-                    >
-                        <h2 className="text-sm font-medium text-paper">Highlights</h2>
-                        <ul className="mt-4 space-y-2.5">
-                            {project.highlights.map((point) => (
-                                <li
-                                    key={point}
-                                    className="text-sm leading-relaxed text-dust sm:text-base"
-                                >
-                                    {point}
-                                </li>
-                            ))}
-                        </ul>
-                    </motion.section>
-                )}
 
                 <div className="mt-16 border-t border-rule pt-8">
                     <Link
