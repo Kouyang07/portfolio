@@ -1,41 +1,33 @@
 'use client'
 
-import Image from 'next/image';
 import Link from 'next/link';
-import { motion, useReducedMotion } from 'framer-motion';
+import FadeIn from '@/components/motion/FadeIn';
+import ProjectImage from '@/components/projects/ProjectImage';
 import { notableProjects } from '@/data/projectsData';
 
 function ProjectCard({ project, index }) {
-    const prefersReducedMotion = useReducedMotion();
-
     return (
-        <motion.article
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
+        <FadeIn
+            as="article"
+            when="view"
+            y={28}
+            delay={Math.min(index * 0.04, 0.12)}
+            duration={0.55}
             viewport={{ once: true, amount: 0.15, margin: '0px 0px -24px 0px' }}
-            transition={{
-                duration: 0.55,
-                delay: Math.min(index * 0.04, 0.12),
-                ease: [0.22, 1, 0.36, 1],
-            }}
             className="border-t border-rule py-10 sm:py-12"
         >
             <div
                 className={`grid gap-8 ${
-                    project.image ? 'lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12' : ''
+                    project.image
+                        ? 'lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12'
+                        : ''
                 }`}
             >
-                {project.image && (
-                    <div className="relative aspect-[16/10] overflow-hidden bg-void sm:aspect-[5/3] lg:aspect-auto lg:min-h-[280px]">
-                        <Image
-                            src={project.image}
-                            alt={project.name}
-                            fill
-                            sizes="(max-width: 1024px) 100vw, 40vw"
-                            className={project.imageFit === 'contain' ? 'object-contain' : 'object-cover'}
-                        />
-                    </div>
-                )}
+                <ProjectImage
+                    project={project}
+                    variant="card"
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                />
 
                 <div className="flex min-w-0 flex-col">
                     <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
@@ -73,25 +65,28 @@ function ProjectCard({ project, index }) {
                     </ul>
                 </div>
             </div>
-        </motion.article>
+        </FadeIn>
     );
 }
 
 export default function ProjectShowcase() {
     return (
-        <section id="projects" className="w-full scroll-mt-6 px-6 pb-20 pt-4 sm:px-10 sm:pt-6 lg:px-16">
+        <section
+            id="projects"
+            className="w-full scroll-mt-6 px-6 pb-20 pt-4 sm:px-10 sm:pt-6 lg:px-16"
+        >
             <div className="mx-auto max-w-4xl">
-                <motion.header
-                    initial={{ opacity: 0, y: 14 }}
-                    whileInView={{ opacity: 1, y: 0 }}
+                <FadeIn
+                    as="header"
+                    when="view"
+                    y={14}
                     viewport={{ once: true, amount: 0.5 }}
-                    transition={{ duration: 0.45 }}
                     className="mb-2"
                 >
                     <h2 className="font-display text-2xl font-semibold tracking-tight text-paper sm:text-3xl">
                         Notable projects
                     </h2>
-                </motion.header>
+                </FadeIn>
 
                 <div>
                     {notableProjects.map((project, index) => (

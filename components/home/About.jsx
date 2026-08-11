@@ -1,6 +1,6 @@
 'use client'
 
-import { motion, useReducedMotion } from 'framer-motion';
+import FadeIn from '@/components/motion/FadeIn';
 
 const focuses = [
     'E2E product — mobile & web apps',
@@ -9,30 +9,29 @@ const focuses = [
 ];
 
 export default function About() {
-    const prefersReducedMotion = useReducedMotion();
-
     return (
         <section
             id="about"
             className="w-full scroll-mt-6 border-t border-rule px-6 py-16 sm:px-10 sm:py-20 lg:px-16"
         >
             <div className="mx-auto max-w-4xl">
-                <motion.header
-                    initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
-                    whileInView={{ opacity: 1, y: 0 }}
+                <FadeIn
+                    as="header"
+                    when="view"
+                    y={14}
                     viewport={{ once: true, amount: 0.4 }}
-                    transition={{ duration: 0.45 }}
                 >
                     <h2 className="font-display text-2xl font-semibold tracking-tight text-paper sm:text-3xl">
                         About
                     </h2>
-                </motion.header>
+                </FadeIn>
 
-                <motion.div
-                    initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
-                    whileInView={{ opacity: 1, y: 0 }}
+                <FadeIn
+                    when="view"
+                    y={18}
+                    delay={0.05}
+                    duration={0.5}
                     viewport={{ once: true, amount: 0.25 }}
-                    transition={{ duration: 0.5, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
                     className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-14"
                 >
                     <div className="space-y-5">
@@ -84,7 +83,7 @@ export default function About() {
                             </div>
                         </dl>
                     </div>
-                </motion.div>
+                </FadeIn>
             </div>
         </section>
     );

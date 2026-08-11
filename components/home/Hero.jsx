@@ -1,97 +1,49 @@
 'use client'
 
-import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { motion, useReducedMotion } from 'framer-motion';
+import FadeIn from '@/components/motion/FadeIn';
+import TypewriterRole from '@/components/home/TypewriterRole';
 
 export default function Hero() {
-    const [text, setText] = useState('');
-    const [typed, setTyped] = useState(false);
     const prefersReducedMotion = useReducedMotion();
-    const fullText = 'Full Stack Software Engineer';
-
-    useEffect(() => {
-        if (prefersReducedMotion) {
-            setText(fullText);
-            setTyped(true);
-            return;
-        }
-
-        let index = 0;
-        const intervalId = setInterval(() => {
-            index++;
-            setText(fullText.slice(0, index));
-            if (index >= fullText.length) {
-                clearInterval(intervalId);
-                setTyped(true);
-            }
-        }, 48);
-
-        return () => clearInterval(intervalId);
-    }, [prefersReducedMotion]);
 
     return (
         <section className="relative flex min-h-[100svh] w-full flex-col justify-center px-6 pb-24 pt-16 sm:px-10 lg:px-16">
             <div className="mx-auto grid w-full max-w-4xl items-center gap-10 sm:gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-14">
                 <div className="order-2 min-w-0 lg:order-1">
-                    <motion.p
-                        initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.5 }}
-                        className="text-sm text-dust sm:text-base"
-                    >
+                    <FadeIn as="p" y={10} duration={0.5} className="text-sm text-dust sm:text-base">
                         Hi, I&apos;m
-                    </motion.p>
+                    </FadeIn>
 
-                    <motion.h1
-                        initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.7, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+                    <FadeIn
+                        as="h1"
+                        y={20}
+                        delay={0.05}
+                        duration={0.7}
                         className="mt-2 font-display text-[clamp(2.75rem,10vw,5.75rem)] font-bold leading-[0.95] tracking-tight text-paper"
                     >
                         Kaicheng
-                    </motion.h1>
+                    </FadeIn>
 
-                    <motion.div
-                        initial={prefersReducedMotion ? false : { opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ duration: 0.45, delay: 0.25 }}
-                        className="mt-6 flex min-h-[1.75rem] items-center sm:min-h-[2rem]"
-                    >
-                        <p className="text-lg text-paper/80 sm:text-xl md:text-2xl">
-                            {text}
-                            <motion.span
-                                aria-hidden
-                                className="ml-0.5 inline-block w-px bg-tungsten align-middle"
-                                style={{ height: '0.9em' }}
-                                animate={
-                                    prefersReducedMotion
-                                        ? { opacity: 1 }
-                                        : { opacity: typed ? [1, 0, 1] : 1 }
-                                }
-                                transition={
-                                    typed
-                                        ? { duration: 0.9, repeat: Infinity, ease: 'easeInOut' }
-                                        : { duration: 0.1 }
-                                }
-                            />
-                        </p>
-                    </motion.div>
+                    <FadeIn y={0} delay={0.25} duration={0.45} className="mt-6 min-h-[1.75rem] sm:min-h-[2rem]">
+                        <TypewriterRole />
+                    </FadeIn>
 
-                    <motion.p
-                        initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.5, delay: 0.4 }}
+                    <FadeIn
+                        as="p"
+                        y={12}
+                        delay={0.4}
+                        duration={0.5}
                         className="mt-6 max-w-lg text-base leading-relaxed text-dust sm:text-lg"
                     >
-                        I like to dabble in everything—from robotics to monocular vision
-                        research.
-                    </motion.p>
+                        I like to dabble in everything—from robotics to monocular vision research.
+                    </FadeIn>
 
-                    <motion.div
-                        initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.45, delay: 0.55 }}
+                    <FadeIn
+                        y={10}
+                        delay={0.55}
+                        duration={0.45}
                         className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-dust"
                     >
                         <a
@@ -118,13 +70,13 @@ export default function Hero() {
                         >
                             Contact
                         </a>
-                    </motion.div>
+                    </FadeIn>
                 </div>
 
-                <motion.div
-                    initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+                <FadeIn
+                    y={20}
+                    delay={0.15}
+                    duration={0.7}
                     className="relative order-1 mx-auto w-full max-w-[240px] sm:max-w-[280px] lg:order-2 lg:mx-0 lg:max-w-none"
                 >
                     <div className="relative aspect-[4/5] overflow-hidden bg-plate ring-1 ring-rule">
@@ -137,14 +89,15 @@ export default function Hero() {
                             className="object-cover object-center"
                         />
                     </div>
-                </motion.div>
+                </FadeIn>
             </div>
 
-            <motion.a
+            <FadeIn
+                as="a"
+                y={0}
+                delay={0.9}
+                duration={0.45}
                 href="#about"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.9, duration: 0.45 }}
                 className="absolute bottom-10 left-1/2 -translate-x-1/2 text-dust transition-colors hover:text-paper"
                 aria-label="Scroll to about"
             >
@@ -153,7 +106,7 @@ export default function Hero() {
                     transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
                     className="block h-7 w-px bg-dust/60"
                 />
-            </motion.a>
+            </FadeIn>
         </section>
     );
 }

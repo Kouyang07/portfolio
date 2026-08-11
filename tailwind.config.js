@@ -14,15 +14,10 @@ module.exports = {
         paper: "#F2EBE0",
         dust: "#9A9186",
         tungsten: "#D4923A",
-        optic: "#6A9BA3",
       },
       fontFamily: {
         display: ["var(--font-display)", "system-ui", "sans-serif"],
         body: ["var(--font-body)", "system-ui", "sans-serif"],
-        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
-      },
-      letterSpacing: {
-        meta: "0.14em",
       },
     },
   },

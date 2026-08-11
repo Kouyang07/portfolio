@@ -1,5 +1,3 @@
-'use client'
-
 import Hero from '@/components/home/Hero';
 import About from '@/components/home/About';
 import ProjectShowcase from '@/components/home/ProjectShowcase';

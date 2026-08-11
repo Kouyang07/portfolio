@@ -1,8 +1,4 @@
 /** @type {import('next').NextConfig} */
-const nextConfig = {
-    images: {
-        domains: ['kouyang.dev'], // Add your image domains here
-    },
-}
+const nextConfig = {};
 
 export default nextConfig;

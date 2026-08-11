@@ -1,32 +1,27 @@
 'use client'
 
-import Image from 'next/image';
 import Link from 'next/link';
-import { motion, useReducedMotion } from 'framer-motion';
+import FadeIn from '@/components/motion/FadeIn';
+import ProjectImage from '@/components/projects/ProjectImage';
 
 export default function ProjectDetail({ project }) {
-    const prefersReducedMotion = useReducedMotion();
-
     return (
         <main className="min-h-screen bg-void">
             <div className="mx-auto max-w-2xl px-6 pb-20 pt-12 sm:px-8 sm:pt-16">
-                <motion.div
-                    initial={prefersReducedMotion ? false : { opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: 0.35 }}
-                >
+                <FadeIn y={0} duration={0.35}>
                     <Link
                         href="/#projects"
                         className="text-sm text-dust transition-colors hover:text-paper"
                     >
                         ← Projects
                     </Link>
-                </motion.div>
+                </FadeIn>
 
-                <motion.header
-                    initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+                <FadeIn
+                    as="header"
+                    y={16}
+                    delay={0.05}
+                    duration={0.5}
                     className="mt-10"
                 >
                     <p className="text-sm text-dust">
@@ -40,14 +35,10 @@ export default function ProjectDetail({ project }) {
                     </h1>
 
                     {project.summary && (
-                        <p className="mt-5 text-lg leading-relaxed text-dust">
-                            {project.summary}
-                        </p>
+                        <p className="mt-5 text-lg leading-relaxed text-dust">{project.summary}</p>
                     )}
 
-                    <p className="mt-5 text-sm text-dust/80">
-                        {project.tech.join('  ·  ')}
-                    </p>
+                    <p className="mt-5 text-sm text-dust/80">{project.tech.join('  ·  ')}</p>
 
                     {project.externalUrl && (
                         <a
@@ -59,38 +50,27 @@ export default function ProjectDetail({ project }) {
                             Open link →
                         </a>
                     )}
-                </motion.header>
+                </FadeIn>
 
                 {project.image && (
-                    <motion.div
-                        initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.45, delay: 0.1 }}
-                        className={`relative mt-10 overflow-hidden bg-void ${
-                            project.imageFit === 'contain' ? 'aspect-[5/3]' : 'aspect-[16/9] bg-plate'
-                        }`}
-                    >
-                        <Image
-                            src={project.image}
-                            alt={project.name}
-                            fill
+                    <FadeIn y={12} delay={0.1} duration={0.45} className="mt-10">
+                        <ProjectImage
+                            project={project}
+                            variant="detail"
                             priority
                             sizes="(max-width: 768px) 100vw, 672px"
-                            className={project.imageFit === 'contain' ? 'object-contain' : 'object-cover'}
                         />
-                    </motion.div>
+                    </FadeIn>
                 )}
 
                 <div className="mt-12 space-y-10">
                     {project.details?.map((section, index) => (
-                        <motion.section
+                        <FadeIn
+                            as="section"
                             key={section.title}
-                            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{
-                                duration: 0.4,
-                                delay: 0.12 + index * 0.05,
-                            }}
+                            y={12}
+                            delay={0.12 + index * 0.05}
+                            duration={0.4}
                         >
                             <h2 className="font-display text-lg font-semibold text-paper sm:text-xl">
                                 {section.title}
@@ -98,7 +78,7 @@ export default function ProjectDetail({ project }) {
                             <p className="mt-2.5 text-base leading-relaxed text-dust">
                                 {section.body}
                             </p>
-                        </motion.section>
+                        </FadeIn>
                     ))}
                 </div>
 
