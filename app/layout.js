@@ -16,7 +16,7 @@ const body = Source_Sans_3({
 export const metadata = {
     title: 'Kaicheng Ouyang',
     description:
-        'Full-stack software engineer building mobile products, computer vision research, commerce, and robotics.',
+        'U-M computer science student building Mintonix (3D reconstruction for badminton), robotics software, and mobile and web apps.',
 };
 
 export default function RootLayout({ children }) {

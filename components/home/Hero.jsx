@@ -56,6 +56,15 @@ export default function Hero() {
                             ·
                         </span>
                         <a
+                            href="#experience"
+                            className="underline-offset-4 transition-colors hover:text-paper hover:underline"
+                        >
+                            Experience
+                        </a>
+                        <span className="text-rule" aria-hidden>
+                            ·
+                        </span>
+                        <a
                             href="#projects"
                             className="underline-offset-4 transition-colors hover:text-paper hover:underline"
                         >
@@ -65,7 +74,7 @@ export default function Hero() {
                             ·
                         </span>
                         <a
-                            href="mailto:hello@example.com"
+                            href="mailto:kaicheng@kouyang.dev"
                             className="underline-offset-4 transition-colors hover:text-paper hover:underline"
                         >
                             Contact

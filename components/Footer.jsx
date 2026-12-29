@@ -4,7 +4,7 @@ import { FaGithub, FaLinkedin } from 'react-icons/fa';
 
 const links = [
     {
-        href: 'mailto:hello@example.com',
+        href: 'mailto:kaicheng@kouyang.dev',
         label: 'Email',
         external: false,
     },
@@ -15,15 +15,10 @@ const links = [
         icon: FaGithub,
     },
     {
-        href: 'https://www.linkedin.com/in/example',
+        href: 'https://www.linkedin.com/in/kaicheng-ouyang',
         label: 'LinkedIn',
         external: true,
         icon: FaLinkedin,
-    },
-    {
-        href: '/resume.pdf',
-        label: 'Resume',
-        external: true,
     },
 ];
 
@@ -36,10 +31,10 @@ export default function Footer() {
                 <div className="space-y-1">
                     <p className="text-sm text-dust">© {year} Kaicheng Ouyang</p>
                     <a
-                        href="mailto:hello@example.com"
+                        href="mailto:kaicheng@kouyang.dev"
                         className="text-sm text-paper/70 underline-offset-4 transition-colors hover:text-tungsten hover:underline"
                     >
-                        hello@example.com
+                        kaicheng@kouyang.dev
                     </a>
                 </div>
 

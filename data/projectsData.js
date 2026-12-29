@@ -1,150 +1,152 @@
 export const notableProjects = [
     {
-        id: "drvn",
-        name: "DRVN",
-        type: "Application",
-        date: "April 2024",
-        tech: ["Expo", "TypeScript", "Supabase", "Backblaze"],
-        image: "/projects/drvn.jpg",
-        imageFit: "contain",
-        summary:
-            "A mobile application for athletes that uses a custom LLM pipeline to analyze weaknesses and plan goals, with social discovery powered by graph connectivity.",
-        highlights: [
-            "Built custom LLM pipeline for athlete weakness analysis & goal planning",
-            "Created custom friend suggestion algorithm based on graph connectivity",
-            "Set up CI/CD pipeline for OTA and automatic builds",
-        ],
-        details: [
-            {
-                title: "Overview",
-                body: "DRVN is an Expo-based mobile application designed for athletes who want structured feedback and a clearer path from performance data to actionable goals. The product combines AI analysis, social discovery, and a production-minded mobile release pipeline.",
-            },
-            {
-                title: "LLM pipeline for weakness analysis & goal planning",
-                body: "I built a custom LLM pipeline that turns athlete signals into weakness analysis and goal planning outputs. The system is structured so prompts, context, and post-processing can evolve without rewriting the full app surface—keeping analysis useful while remaining maintainable as models and product needs change.",
-            },
-            {
-                title: "Graph-based friend suggestions",
-                body: "Social discovery is driven by a custom friend suggestion algorithm based on graph connectivity. Instead of shallow popularity ranking, the approach models relationships and shared context so recommendations feel relevant to how athletes actually connect.",
-            },
-            {
-                title: "CI/CD for OTA and automatic builds",
-                body: "To keep shipping reliable, I set up a CI/CD pipeline for over-the-air updates and automatic builds. That reduced release friction for Expo iterations and made production updates more repeatable across environments.",
-            },
-        ],
-    },
-    {
         id: "mintonix",
         name: "Mintonix",
-        type: "Research",
+        type: "Computer Vision · U-M Fuel Jumpstart Award",
         date: "March 2024",
-        tech: ["Python", "OpenCV", "MatplotLib", "PyTorch"],
+        tech: ["PyTorch", "YOLO11", "MotionBERT", "TrackNetV5", "OpenCV", "TensorRT", "CoreML", "Next.js", "Backblaze B2"],
         image: "/projects/bplfmv.png",
         summary:
-            "Computer vision research for badminton: SOTA shuttle detection, monocular 3D reconstruction, rally analysis, and an 81× camera calibration speedup.",
+            "3D reconstruction for badminton from broadcast, phone and multi-angle video: rallies, 3D player pose, shuttle flights and per-shot analytics, live at mintonix.io.",
         highlights: [
-            "Built custom SOTA TrackNet for badminton shuttle detection (98.29 Acc)",
-            "Achieved 3d player pose & shuttle reconstruction using monocular video",
-            "Engineered custom rally dynamic analysis engine for game state data",
-            'Optimized Farin D. et al. "Robust Camera Calibration for Sports Videos using Court Models" by 81x',
+            "Built Dyno to run broadcast, phone & multi-angle video on rented RTX 5090s & Macs: 100+ pro matches, 125+ hours",
+            "Split rallies via TrackNetV5 tracking (98.29%) & VLM scoreboard reads; synced multi-angle video by audio & shuttle rays",
+            "Found contacts with no labels via sparse switching (Ozay et al.) & 3D change-point search, reaching 0.90 F1",
+            "Fit drag-and-gravity 3D flights for speed, apex & net clearance, classifying 11 shot types at 81% vs. 75% BST",
+            "Launched mintonix.io with per-shot 3D replays, cutting viewing time 68% (1:25:20 to 27:29)",
         ],
-        externalUrl: "https://github.com/Kouyang07/BSAFMV",
+        externalUrl: "https://mintonix.io",
         details: [
             {
                 title: "Overview",
-                body: "Mintonix is a research project focused on extracting high-value game understanding from monocular badminton video. The stack spans detection, 3D reconstruction, rally dynamics, and calibration performance—turning raw footage into structured sports analytics data.",
+                body: "Mintonix turns badminton video into 3D: it finds every rally, lifts both players and the shuttle into court coordinates, splits each rally into individual shots and serves the result as per-shot 3D replays and analytics. It won a U-M Fuel Jumpstart Award.",
             },
             {
-                title: "SOTA TrackNet shuttle detection",
-                body: "I built a custom state-of-the-art TrackNet model for badminton shuttle detection, reaching 98.29 accuracy. Shuttle tracking is especially hard because the object is small, fast, and frequently occluded; the model pipeline was tuned specifically for that domain.",
+                title: "Infrastructure & input",
+                body: "I built Dyno to run broadcast, phone and multi-angle video on rented RTX 5090s and Macs, covering 100+ professional matches and 125+ hours of footage. Dyno logs every run to Backblaze B2 and destroys idle machines, keeping GPU spend traceable and low. BWF scrapes run on GitHub Actions with presigned uploads, and video is served from a Backblaze CDN on Cloudflare.",
             },
             {
-                title: "Monocular 3D pose & shuttle reconstruction",
-                body: "Using monocular video, I achieved 3D player pose and shuttle reconstruction. That means recovering spatially meaningful trajectories and body configurations without multi-camera rigs—critical for practical deployment on standard match footage.",
+                title: "Court calibration",
+                body: "I calibrate cameras from VLM-named court landmarks, reaching 3.1 px error on broadcast and 3.7 px on phone video, after a first 81x speedup of Farin et al.'s court-model calibration.",
             },
             {
-                title: "Rally dynamic analysis engine",
-                body: "I engineered a custom rally dynamics analysis engine that converts detection and reconstruction outputs into game-state data. The goal was not only to see where the shuttle is, but to describe how a rally evolves over time for downstream analysis.",
+                title: "Rallies",
+                body: "Rallies are split using TrackNetV5 shuttle tracking (98.29%) together with VLM scoreboard reads. Multi-angle video is synced by audio and by shuttle rays.",
             },
             {
-                title: "Camera calibration optimization",
-                body: 'I optimized Farin D. et al. "Robust Camera Calibration for Sports Videos using Court Models" by 81×. Faster, robust calibration unlocked practical iteration on court-aligned reconstruction and made large-scale video processing far more feasible.',
-            },
-        ],
-    },
-    {
-        id: "burble",
-        name: "Burble",
-        type: "Ecommerce Website",
-        date: "October 2023",
-        tech: [
-            "Next.js",
-            "Java",
-            "Spring Boot",
-            "Stripe",
-            "Mailgun",
-            "Framer Motion",
-            "Tailwind CSS",
-        ],
-        image: "/projects/burble-ecommerce.png",
-        summary:
-            "A full-stack ecommerce experience with a polished Next.js storefront and a Spring Boot backend for orders, payments, and notifications.",
-        highlights: [
-            "Built a full-stack ecommerce website using Next.js and Tailwind CSS",
-            "Deployed Spring Boot based backend for order processing and notifications",
-        ],
-        externalUrl: "https://www.burble.world/",
-        details: [
-            {
-                title: "Overview",
-                body: "Burble is a full-stack ecommerce website for a clothing brand. The frontend prioritizes motion and clean product browsing, while the backend owns order processing, payment integration, and transactional communication.",
+                title: "Players",
+                body: "Player pose is lifted to 3D with YOLO11 and MotionBERT. VLM airborne checks and multi-view triangulation fix the ~1 m errors that jump smashes otherwise cause.",
             },
             {
-                title: "Next.js storefront",
-                body: "I built the storefront with Next.js, Tailwind CSS, and Framer Motion. The focus was a fast, visually polished shopping experience—product presentation, responsive layout, and interaction details that still stay performant.",
+                title: "Hits",
+                body: "Racket-shuttle contacts are found with no labels, using sparse switching (after Ozay et al.) and a 3D change-point search, reaching 0.90 F1. A 3D optimizer then locates each contact point, yielding per-shot speed and height.",
             },
             {
-                title: "Spring Boot order backend",
-                body: "On the backend, I deployed a Spring Boot service for order processing and notifications. Stripe handles payments, and Mailgun supports transactional email so customers and operations stay in sync as orders move through the system.",
+                title: "Shuttle & shots",
+                body: "Each shot is fit as a drag-and-gravity 3D flight for speed, apex and net clearance, and a gradient-boosted classifier labels 11 shot types at 81% against 75% for BST.",
+            },
+            {
+                title: "Product",
+                body: "mintonix.io ships per-shot 3D replays showing each shot's speed, height, net clearance and landing location, cutting viewing time 68% (1:25:20 to 27:29). Shot-pattern analytics (common responses, rally-ending rates) are shown only at 8+ occurrences for reliability.",
             },
         ],
     },
     {
         id: "frc",
-        name: "FIRST Robotics Competition",
-        type: "Robotics",
-        date: "November 2022",
-        tech: ["Java", "Robotics", "Computer Vision"],
+        name: "FRC Team 2872 & FTC Team 26427",
+        type: "Robotics · Lead Programmer & Captain",
+        date: "November 2022 – June 2026",
+        tech: ["Java", "WPILib", "AdvantageKit", "PathPlanner", "Sleipnir", "PhotonVision", "Orange Pi 5"],
         image: "/projects/robotics.png",
         summary:
-            "Competition robotics software spanning holonomic trajectory planning, on-robot vision, shot optimization, and legal state management.",
+            "Led programming for 4 FRC seasons and the founding FTC season: on-robot vision, driverless pickup, shot optimization and a graph-based state machine.",
         highlights: [
-            "Created custom physics-constrained holonomic drive train trajectory system that supports all permutation of paths",
-            "Enabled 2d positioning of game element using Arducam OV9281 & Orange PI 5 through custom vision processing pipeline",
-            "Engineered custom vector based shot trajectory optimizer that supports shoot on the move and customizable shot profile",
-            "Implemented graph-based state machine for robot state management to ensure state legality",
+            "Developed 6D AprilTag localization & game-piece recognition on Arducam OV9281 & Orange Pi 5, enabling fully autonomous play",
+            "Clustered field-projected detections with DBSCAN & EMA tracking (8-frame miss tolerance), enabling driverless pickup",
+            "Solved min-flight-time shots in Sleipnir (RK4, entry-angle limits) into a 146-entry table, enabling real-time aiming",
+            "Designed a 22-state graph state machine with BFS routing, coordinating three mechanisms without collisions",
         ],
         externalUrl: "https://github.com/WheatleyRobotics/",
         details: [
             {
                 title: "Overview",
-                body: "For FIRST Robotics Competition, I worked on core robot software systems that couple control theory, computer vision, and safe state management. The software needed to be reliable under match pressure while supporting flexible autonomous and teleop strategies.",
+                body: "I led programming for FRC Team 2872 for 4 seasons and for the founding season of FTC Team 26427. Awards: Dean's List Semifinalist 2025, Innovation in Control 2025, Creativity 2026, Regional 1st Place 2023 and Quality 2023.",
             },
             {
-                title: "Physics-constrained holonomic trajectories",
-                body: "I created a custom physics-constrained holonomic drivetrain trajectory system that supports all permutations of paths. The planner respects real robot limits so generated paths are not just geometric—they remain executable on the field.",
+                title: "Vision & localization",
+                body: "I developed 6D AprilTag localization and game-piece recognition on an Arducam OV9281 and Orange Pi 5, enabling fully autonomous play.",
             },
             {
-                title: "Vision pipeline for 2D game-element positioning",
-                body: "I enabled 2D positioning of game elements using an Arducam OV9281 and Orange Pi 5 through a custom vision processing pipeline. That closed the loop between perception and control for field-aware robot behavior.",
+                title: "Driverless pickup",
+                body: "Detections are projected to the field with a pinhole model, clustered with DBSCAN and tracked with EMA centroids (8-frame miss tolerance). Clusters are scored by ball count against distance across 3 field zones, so the robot picks the best pickup target. A simulated camera (640x480, 63° FOV, pixel noise, 2–40% dropout) let us test pickup without the robot.",
             },
             {
-                title: "Shot trajectory optimizer",
-                body: "I engineered a vector-based shot trajectory optimizer with support for shoot-on-the-move and customizable shot profiles. The system lets strategy adapt mid-match without abandoning physics-consistent aiming.",
+                title: "Shooting on the move",
+                body: "I wrote a trajectory vector generator with nonlinear-drag shot solving and velocity correction. Min-flight-time shots are solved in Sleipnir (RK4, entry-angle limits) into a 146-entry lookup table for real-time aiming, and a drag model fit to real flywheel exit speeds calibrates the solver to the real robot.",
             },
             {
                 title: "Graph-based state machine",
-                body: "I implemented a graph-based state machine for robot state management to ensure state legality. By encoding legal transitions explicitly, the robot avoids invalid mode combinations that could break mechanisms or violate intended control flow.",
+                body: "I designed a 22-state graph state machine with BFS routing, coordinating three mechanisms without collisions.",
+            },
+            {
+                title: "Autos & FTC",
+                body: "A dashboard auto builder (up to 4 scores, elevator pre-raised by path time) lets the team change autos without code. On FTC I programmed Limelight auto-align, odometry auto-aim and distance-fit RPM and hood angle for auto-aimed shots across distances.",
+            },
+            {
+                title: "Cyberbot",
+                body: "I launched Cyberbot, a Java Discord bot on Cloudflare R2 that merges pit and match scouting with Statbotics EPA and The Blue Alliance data.",
+            },
+        ],
+    },
+    {
+        id: "drvn",
+        name: "DRVN",
+        type: "Sports Logging & Journaling App",
+        date: "April 2024",
+        tech: ["React Native", "Expo", "TypeScript", "Supabase", "OpenCV", "Backblaze"],
+        image: "/projects/drvn.jpg",
+        imageFit: "contain",
+        summary:
+            "An iOS and Android app for athlete logging and journaling, with LLM weakness analysis, goal planning and graph-based friend suggestions.",
+        highlights: [
+            "Shipped an iOS/Android app to Cornell players & former national-team athletes, who have recorded 131 logs",
+            "Built LLM weakness analysis & goal planning plus graph-based friend suggestions",
+        ],
+        details: [
+            {
+                title: "Overview",
+                body: "DRVN is an iOS and Android app for athletes to log training and get structured feedback. It is used by Cornell players and former national-team athletes, who have recorded 131 logs so far.",
+            },
+            {
+                title: "LLM weakness analysis & goal planning",
+                body: "I built an LLM pipeline that turns an athlete's logs into weakness analysis and goal planning, with prompts, context and post-processing kept separate so each can change without rewriting the app.",
+            },
+            {
+                title: "Graph-based friend suggestions",
+                body: "Friend suggestions come from graph connectivity between athletes rather than popularity ranking.",
+            },
+            {
+                title: "Release pipeline",
+                body: "A CI/CD pipeline handles over-the-air updates and automatic builds for the Expo app.",
+            },
+        ],
+    },
+    {
+        id: "fractal",
+        name: "Fractal",
+        type: "Internal Dev Tool",
+        date: "2026",
+        tech: ["Next.js", "Tailwind CSS", "Radix UI"],
+        summary:
+            "A staged agentic development workspace, from idea to monitoring, where an agent clarifies intent before a coding agent builds.",
+        highlights: [
+            "Built an internal staged workspace (idea to monitoring) where an agent clarifies intent before a coding agent builds",
+        ],
+        externalUrl: "https://github.com/Kouyang07/fractal",
+        details: [
+            {
+                title: "Overview",
+                body: "Fractal is an internal workspace that takes a feature through stages from idea to monitoring. An agent first clarifies intent with me, and only then does a coding agent build it.",
             },
         ],
     },
