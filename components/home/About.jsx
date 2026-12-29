@@ -3,9 +3,9 @@
 import FadeIn from '@/components/motion/FadeIn';
 
 const focuses = [
-    'E2E product — mobile & web apps',
-    'Research — innovation in CV and LLMs',
-    'Control System — motor and subsystem control',
+    'Computer vision — 3D reconstruction from broadcast & phone video',
+    'Robotics — vision, autonomy & trajectory optimization',
+    'Product — shipped mobile & web apps',
 ];
 
 export default function About() {
@@ -36,14 +36,15 @@ export default function About() {
                 >
                     <div className="space-y-5">
                         <p className="text-base leading-relaxed text-paper/75 sm:text-lg">
-                            I&apos;m a full-stack engineer who likes building systems end to end—from
-                            athlete-facing mobile apps and LLM pipelines to monocular vision research
-                            and competition robotics. I care about work that is both technically deep
-                            and actually shipped.
+                            I&apos;m a computer science student at the University of Michigan who likes
+                            building systems end to end. I&apos;m building Mintonix, which turns badminton
+                            video into 3D replays and shot analytics, I led programming for my FRC and
+                            FTC robotics teams for four years, and I join Stryker&apos;s autonomy team in
+                            U-M&apos;s Multidisciplinary Design Program in January 2027.
                         </p>
                         <p className="text-base leading-relaxed text-dust sm:text-[15px]">
-                            Currently open to full-stack, mobile, and applied AI roles. Comfortable
-                            owning a feature from product surface through API, data, and deploy.
+                            Looking for summer 2027 internships in software engineering, ML / computer
+                            vision, and robotics.
                         </p>
                     </div>
 
@@ -63,12 +64,12 @@ export default function About() {
                             <div className="flex flex-wrap gap-x-3 gap-y-1">
                                 <dt className="text-dust">Education</dt>
                                 <dd className="text-paper/80">
-                                    B.S.E. Computer Science & Mathematics · University of Michigan
+                                    B.S.E. Computer Science · University of Michigan · May 2030
                                 </dd>
                             </div>
                             <div className="flex flex-wrap gap-x-3 gap-y-1">
                                 <dt className="text-dust">Location</dt>
-                                <dd className="text-paper/80">New York · Open to remote</dd>
+                                <dd className="text-paper/80">Ann Arbor, MI</dd>
                             </div>
                             <div className="flex flex-wrap gap-x-3 gap-y-1">
                                 <dt className="text-dust">Contact</dt>
