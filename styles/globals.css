@@ -96,26 +96,8 @@ a, button { transition: color .2s, background-color .2s, border-color .2s, trans
     align-items: center;
     padding-block: clamp(40px, 3.4vw, 54px) clamp(54px, 4.8vw, 75px);
 }
-.availability {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    font-size: 14px;
-    font-weight: 500;
-    letter-spacing: -.013em;
-    color: var(--soft);
-}
-.availability::before {
-    content: '';
-    width: 8px;
-    height: 8px;
-    background: #24a160;
-    box-shadow: 0 0 0 4px #28ad661c;
-    margin-left: 4px;
-    border-radius: 50%;
-}
 .hero h1 {
-    margin: 24px 0 25px -.05em;
+    margin: 0 0 25px -.05em;
     font-size: clamp(76px, 8.1vw, 116px);
     font-weight: 610;
     line-height: .955;
@@ -179,6 +161,13 @@ h3, .detail h2 { font-size: 26px; font-weight: 580; letter-spacing: -.042em; lin
     transition: transform .55s cubic-bezier(.2,.65,.3,1);
 }
 .project-image.frc img { object-position: 50% 69%; }
+.project-image.fractal { background: #edf1ea; }
+.project-image.fractal img { object-fit: contain; }
+.detail .project-image.fractal {
+    display: block;
+    aspect-ratio: 3024 / 1716;
+    cursor: zoom-in;
+}
 .project > svg {
     font-size: 24px;
     margin: 4px 0 0 10px;
@@ -197,7 +186,7 @@ h3, .detail h2 { font-size: 26px; font-weight: 580; letter-spacing: -.042em; lin
 .project-grid .tags { grid-column: 1 / -1; margin-top: 16px; }
 @media (hover: hover) {
     .project:hover > svg { transform: translate(2px, -3px); color: var(--orange); }
-    .project:hover :is(img, .cover) { transform: scale(1.045); }
+    .project:hover .project-image:not(.fractal) :is(img, .cover) { transform: scale(1.045); }
 }
 
 /* Résumé */
@@ -300,8 +289,7 @@ footer { padding-bottom: 0; }
     .site-header nav a + a { border-top: 1px solid var(--line); }
     .contact { height: 39px; font-size: 13px; padding-inline: 15px; gap: 7px; }
     .hero { grid-template-columns: 1fr; gap: 36px; padding-block: 38px 46px; }
-    .hero h1 { font-size: clamp(60px, 16.4vw, 92px); margin-block: 21px; }
-    .availability { font-size: 13px; }
+    .hero h1 { font-size: clamp(60px, 16.4vw, 92px); margin-bottom: 21px; }
     .intro { max-width: 27em; }
     .hero-actions { margin-top: 24px; }
     .hero-actions .pill { padding-inline: 18px; }

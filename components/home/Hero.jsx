@@ -6,7 +6,6 @@ export default function Hero() {
     return (
         <section className="hero" aria-labelledby="name">
             <div>
-                <p className="availability">Open to Summer 2027 internships</p>
                 <h1 id="name">Kaicheng<br />Ouyang<span>.</span></h1>
                 <p className="intro">
                     I’m a computer science student at the <strong>University of Michigan</strong> working on

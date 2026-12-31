@@ -23,34 +23,26 @@ function MintonixCover() {
     );
 }
 
-function FractalCover() {
-    return (
-        <svg className="cover" viewBox="0 0 640 384" aria-hidden="true">
-            <defs>
-                <linearGradient id="fold" x2="1" y2="1">
-                    <stop stopColor="#ffeac3" />
-                    <stop offset=".54" stopColor="#ff8b4c" />
-                    <stop offset="1" stopColor="#e74620" />
-                </linearGradient>
-            </defs>
-            <path fill="#f65b27" d="M0 0H640V384H0Z" />
-            {Array.from({ length: 26 }, (_, i) => (
-                <rect key={i} x="-255" y="-255" width="510" height="510" rx="20"
-                    fill="url(#fold)" stroke="#ae321b" strokeWidth="2"
-                    transform={`translate(320 192) rotate(${i * 9}) scale(${0.914 ** i})`} />
-            ))}
-        </svg>
-    );
-}
-
 export default function ProjectImage({ project, detail = false }) {
-    return (
-        <div className={`project-image ${project.id}`}>
-            {project.id === 'fractal' ? <FractalCover /> :
-                project.id === 'mintonix' ? <MintonixCover /> :
-                    <Image src={project.image} alt={detail ? project.imageAlt : ''} fill
-                        sizes={detail ? '(max-width: 800px) 90vw, 760px' : '(max-width: 680px) 90vw, 590px'}
-                        priority={detail} />}
-        </div>
+    const className = `project-image ${project.id}`;
+    if (project.id === 'mintonix') {
+        return <div className={className}><MintonixCover /></div>;
+    }
+
+    const image = (
+        <Image src={project.image} alt={detail ? project.imageAlt : ''} fill
+            sizes={detail ? '(max-width: 860px) 90vw, 760px' : '(max-width: 740px) 90vw, 590px'}
+            priority={detail} />
     );
+
+    if (detail && project.id === 'fractal') {
+        return (
+            <a className={className} href={project.image} target="_blank" rel="noopener noreferrer">
+                {image}
+                <span className="sr-only">Open full-size screenshot in a new tab</span>
+            </a>
+        );
+    }
+
+    return <div className={className}>{image}</div>;
 }

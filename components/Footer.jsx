@@ -15,7 +15,7 @@ export default function Footer() {
                 <Socials />
             </div>
             <div className="copyright">
-                © {new Date().getFullYear()} Kaicheng Ouyang
+                © 2027 Kaicheng Ouyang
                 <a href="#top">Back to top <FiArrowUp aria-hidden /></a>
             </div>
         </footer>

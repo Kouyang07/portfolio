@@ -170,6 +170,8 @@ export const notableProjects = [
     {
         id: 'fractal',
         name: 'Fractal',
+        image: '/projects/fractal.png',
+        imageAlt: 'Fractal board with 20 ideas across five stages from Idea to Monitoring. Two cards need attention.',
         type: 'Developer tools',
         date: '2026',
         tech: ['Next.js', 'Tailwind CSS', 'Radix UI'],
