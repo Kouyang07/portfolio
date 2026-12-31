@@ -8,7 +8,8 @@ export default function Footer() {
                 <div>
                     <h2>Get in touch<span>.</span></h2>
                     <a href="mailto:kaicheng@kouyang.dev">
-                        kaicheng@kouyang.dev <FiArrowUpRight aria-hidden />
+                        <span>kaicheng@kouyang.dev</span>
+                        <FiArrowUpRight aria-hidden />
                     </a>
                 </div>
                 <Socials />
