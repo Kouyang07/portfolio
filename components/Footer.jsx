@@ -1,62 +1,21 @@
-'use client'
-
-import { FaGithub, FaLinkedin } from 'react-icons/fa';
-
-const links = [
-    {
-        href: 'mailto:kaicheng@kouyang.dev',
-        label: 'Email',
-        external: false,
-    },
-    {
-        href: 'https://github.com/Kouyang07',
-        label: 'GitHub',
-        external: true,
-        icon: FaGithub,
-    },
-    {
-        href: 'https://www.linkedin.com/in/kaicheng-ouyang',
-        label: 'LinkedIn',
-        external: true,
-        icon: FaLinkedin,
-    },
-];
+import { FiArrowUp, FiArrowUpRight } from 'react-icons/fi';
+import Socials from './Socials';
 
 export default function Footer() {
-    const year = new Date().getFullYear();
-
     return (
-        <footer className="mt-auto w-full border-t border-rule">
-            <div className="mx-auto flex max-w-4xl flex-col gap-6 px-6 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-10 sm:py-8 lg:px-16">
-                <div className="space-y-1">
-                    <p className="text-sm text-dust">© {year} Kaicheng Ouyang</p>
-                    <a
-                        href="mailto:kaicheng@kouyang.dev"
-                        className="text-sm text-paper/70 underline-offset-4 transition-colors hover:text-tungsten hover:underline"
-                    >
-                        kaicheng@kouyang.dev
+        <footer className="wrap">
+            <div className="contact-row">
+                <div>
+                    <h2>Get in touch<span>.</span></h2>
+                    <a href="mailto:kaicheng@kouyang.dev">
+                        kaicheng@kouyang.dev <FiArrowUpRight aria-hidden />
                     </a>
                 </div>
-
-                <nav aria-label="Contact and profiles" className="flex flex-wrap items-center gap-x-5 gap-y-3">
-                    {links.map((link) => {
-                        const Icon = link.icon;
-                        return (
-                            <a
-                                key={link.label}
-                                href={link.href}
-                                {...(link.external
-                                    ? { target: '_blank', rel: 'noopener noreferrer' }
-                                    : {})}
-                                aria-label={link.label}
-                                className="inline-flex items-center gap-2 text-sm text-dust transition-colors hover:text-paper"
-                            >
-                                {Icon ? <Icon className="h-4 w-4" aria-hidden /> : null}
-                                <span>{link.label}</span>
-                            </a>
-                        );
-                    })}
-                </nav>
+                <Socials />
+            </div>
+            <div className="copyright">
+                © {new Date().getFullYear()} Kaicheng Ouyang
+                <a href="#top">Back to top <FiArrowUp aria-hidden /></a>
             </div>
         </footer>
     );

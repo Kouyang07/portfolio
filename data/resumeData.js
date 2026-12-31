@@ -21,7 +21,7 @@ export const experience = [
             "Dean's List Semifinalist 2025",
             'Innovation in Control 2025',
             'Creativity 2026',
-            'Regional 1st Place 2023',
+            'Regional Finalist 2023',
             'Quality 2023',
         ],
     },

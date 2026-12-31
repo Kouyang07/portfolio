@@ -1,0 +1,128 @@
+.panel {
+    --subtle: #b0bfd6;
+    container-type: inline-size;
+    background: #0e182a;
+    color: #f5f9ff;
+    border-radius: 16px;
+    overflow: hidden;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+}
+.comparison { position: relative; }
+.panel svg[role="img"], .rotation > svg { width: 100%; min-width: 0; height: auto; overflow: hidden; }
+.comparison[data-visible=false] .overlay { visibility: hidden; }
+.toggle, .speed, .height, .view {
+    position: absolute;
+    background: #091526df;
+    color: white;
+    border-radius: 8px;
+}
+.toggle {
+    display: grid;
+    place-items: center;
+    top: 10px;
+    right: 10px;
+    width: 38px;
+    height: 38px;
+    border: 1px solid #ffffff55;
+    font-size: 19px;
+}
+.toggle:hover { background: #283851; }
+.toggle[aria-pressed=true] { color: #ffb247; }
+.pose, .sequence { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pose + .toggle { right: calc(50% + 10px); }
+.rotation {
+    position: relative;
+    background: radial-gradient(ellipse at center, #182d46, #0e182a);
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+}
+.rotation:active { cursor: grabbing; }
+.rotation:focus-visible { outline-offset: -3px; }
+.hint {
+    position: absolute;
+    bottom: 3%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: var(--subtle);
+    font-size: 12px;
+    pointer-events: none;
+}
+.scrub {
+    display: flex;
+    align-items: center;
+    padding: 8px 5% 8px 3%;
+    gap: 12px;
+    border-top: 1px solid #293b55;
+}
+.scrub button { display: grid; place-items: center; width: 40px; height: 40px; }
+.scrub button:hover { color: #ffb247; }
+.scrub svg { fill: currentColor; }
+.scrub input { min-width: 0; flex: 1; cursor: pointer; accent-color: #ffb247; height: 34px; }
+.scrub span { text-align: right; min-width: 12ch; color: var(--subtle); }
+.flight { position: relative; }
+.speed, .height { font-weight: 550; padding: 5px 9px; }
+.speed { top: 34%; left: 54%; }
+.height { top: 21%; right: 59%; }
+.view {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 12px;
+    bottom: 12px;
+    right: 12px;
+    border: 1px solid #ffffff55;
+    font-size: 13px;
+    font-weight: 550;
+}
+.clearance + .view { top: 10px; bottom: auto; }
+.view:hover { background: #283851; }
+.view svg { color: #ffb247; font-size: 16px; }
+.clearance {
+    position: absolute;
+    top: 5%;
+    left: 4%;
+    color: #ffb247;
+    pointer-events: none;
+}
+.sequence { gap: 2px; }
+.sequence > div { position: relative; }
+.stroke {
+    position: absolute;
+    inset: auto 0 0;
+    text-align: center;
+    padding: 14% 0 5%;
+    background: linear-gradient(transparent, #071224e0 60%, #0e182a);
+}
+.stroke strong { display: block; font-weight: 600; }
+.stroke span { color: #d2deeb; font-size: 13px; }
+.responses { padding: 14px 4% 18px; }
+.responses > div { display: flex; justify-content: space-between; align-items: center; }
+.responses strong { font-weight: 550; color: #ffb247; }
+.distribution { gap: 2px; margin: 10px 0; border-radius: 3px; overflow: hidden; }
+.distribution span { height: 9px; }
+.counts { font-size: 13px; color: #d2deeb; text-transform: capitalize; }
+.counts span { display: inline-flex; align-items: center; gap: 6px; }
+.counts i { width: 7px; height: 7px; border-radius: 50%; }
+@container (max-width: 420px) {
+    .panel > * { font-size: 13px; }
+    .dimensions > g > * { transform: scale(1.42); }
+    .toggle { top: 6px; right: 6px; width: 34px; height: 34px; }
+    .pose + .toggle { right: calc(50% + 6px); }
+    .hint { font-size: 11px; bottom: 1%; }
+    .view { right: 6px; bottom: 6px; gap: 4px; padding: 7px; font-size: 12px; }
+    .clearance + .view { top: 6px; bottom: auto; }
+    .flight .rotation > svg { transform: translateY(3%) scale(.92); }
+    .clearance { font-size: 12px; }
+    .responses { padding-block: 10px 14px; }
+    .counts, .stroke span { font-size: 12px; }
+    .counts span { gap: 4px; }
+}
+@container (max-width: 340px) {
+    .panel .responses, .counts { font-size: 11px; }
+    .counts i { width: 5px; height: 5px; }
+}

@@ -1,161 +1,216 @@
 export const notableProjects = [
     {
-        id: "mintonix",
-        name: "Mintonix",
-        type: "Computer Vision · U-M Fuel Jumpstart Award",
-        date: "March 2024",
-        tech: ["PyTorch", "YOLO11", "MotionBERT", "TrackNetV5", "OpenCV", "TensorRT", "CoreML", "Next.js", "Backblaze B2"],
-        image: "/projects/bplfmv.png",
-        summary:
-            "3D reconstruction for badminton from broadcast, phone and multi-angle video: rallies, 3D player pose, shuttle flights and per-shot analytics, live at mintonix.io.",
-        highlights: [
-            "Built Dyno to run broadcast, phone & multi-angle video on rented RTX 5090s & Macs: 100+ pro matches, 125+ hours",
-            "Split rallies via TrackNetV5 tracking (98.29%) & VLM scoreboard reads; synced multi-angle video by audio & shuttle rays",
-            "Found contacts with no labels via sparse switching (Ozay et al.) & 3D change-point search, reaching 0.90 F1",
-            "Fit drag-and-gravity 3D flights for speed, apex & net clearance, classifying 11 shot types at 81% vs. 75% BST",
-            "Launched mintonix.io with per-shot 3D replays, cutting viewing time 68% (1:25:20 to 27:29)",
-        ],
-        externalUrl: "https://mintonix.io",
-        details: [
+        id: 'mintonix',
+        name: 'Mintonix',
+        type: 'Computer vision · U-M Fuel Jumpstart Award',
+        date: 'March 2024',
+        tech: ['PyTorch', 'YOLO11', 'MotionBERT', 'TrackNetV5', 'OpenCV', 'TensorRT', 'CoreML', 'Next.js', 'Backblaze B2'],
+        caption: 'Explore the Denmark Open semifinal and replay an eight-shot rally in 3D.',
+        summary: 'I built Mintonix to turn a badminton broadcast into a searchable match. Explore Viktor Axelsen’s point-winning smash in 3D, then pick another rally by its score.',
+        externalUrl: 'https://www.mintonix.io/watch/denmark-open-2025-ms-sf',
+        steps: [
             {
-                title: "Overview",
-                body: "Mintonix turns badminton video into 3D: it finds every rally, lifts both players and the shuttle into court coordinates, splits each rally into individual shots and serves the result as per-shot 3D replays and analytics. It won a U-M Fuel Jumpstart Award.",
+                title: 'Find the court and the rallies',
+                summary: 'I match the painted lines to a court of known dimensions, read the scoreboard and track the shuttle with TrackNetV5.',
+                reason: 'The lines give the camera a real-world scale. The score and shuttle motion tell me when a point is live, so the viewer can skip breaks and avoid counting replays twice.',
+                note: 'A vision-language model identifies the court landmarks. When I project the fitted court back onto the image, the error is 3.1 pixels for broadcasts and 3.7 pixels for phone footage. For multiple cameras, I synchronize the sound first and refine the timing using the shuttle’s position in each view.',
             },
             {
-                title: "Infrastructure & input",
-                body: "I built Dyno to run broadcast, phone and multi-angle video on rented RTX 5090s and Macs, covering 100+ professional matches and 125+ hours of footage. Dyno logs every run to Backblaze B2 and destroys idle machines, keeping GPU spend traceable and low. BWF scrapes run on GitHub Actions with presigned uploads, and video is served from a Backblaze CDN on Cloudflare.",
+                title: 'Reconstruct the players',
+                summary: 'YOLO11 locates each player’s joints in the video. MotionBERT estimates their depth across frames, and I place the resulting skeletons on the court.',
+                reason: 'Knowing where a player can reach helps locate the next hit. During a jump smash, treating the player’s feet as if they were on the floor can shift the estimate by about a metre.',
+                note: 'I flag airborne frames and correct the player’s position through the jump. When several cameras see the same joint, I can use the intersection of their viewing directions to place it in 3D.',
             },
             {
-                title: "Court calibration",
-                body: "I calibrate cameras from VLM-named court landmarks, reaching 3.1 px error on broadcast and 3.7 px on phone video, after a first 81x speedup of Farin et al.'s court-model calibration.",
+                title: 'Detect each contact',
+                summary: 'I look for abrupt changes in the shuttle’s motion and classify each contact as a racket hit, a net touch or a landing.',
+                reason: 'The racket can hit the shuttle between video frames. Finding that instant tells me where one shot ends and the next begins, even if the camera missed the impact.',
+                note: 'I combine a sparse switching method based on work by Ozay and colleagues with a search for breaks in the fitted 3D flight. The detector reached an F1 score of 0.90 on held-out data without training on hand-labeled contacts.',
             },
             {
-                title: "Rallies",
-                body: "Rallies are split using TrackNetV5 shuttle tracking (98.29%) together with VLM scoreboard reads. Multi-angle video is synced by audio and by shuttle rays.",
+                title: 'Fit the shuttle’s 3D flight',
+                summary: 'Between each pair of contacts, I fit a path under gravity and air resistance. I compare it with the tracked pixels and the players’ reach.',
+                reason: 'A single camera loses depth. Fitting the flight lets me estimate how high a lift climbed, how fast a smash left the racket and how close it came to the net.',
+                note: 'I refine the contact positions together with the path. A candidate flight must line up with the video when projected back into the camera. With several angles, I can also fit the path to points triangulated directly from those views.',
             },
             {
-                title: "Players",
-                body: "Player pose is lifted to 3D with YOLO11 and MotionBERT. VLM airborne checks and multi-view triangulation fix the ~1 m errors that jump smashes otherwise cause.",
-            },
-            {
-                title: "Hits",
-                body: "Racket-shuttle contacts are found with no labels, using sparse switching (after Ozay et al.) and a 3D change-point search, reaching 0.90 F1. A 3D optimizer then locates each contact point, yielding per-shot speed and height.",
-            },
-            {
-                title: "Shuttle & shots",
-                body: "Each shot is fit as a drag-and-gravity 3D flight for speed, apex and net clearance, and a gradient-boosted classifier labels 11 shot types at 81% against 75% for BST.",
-            },
-            {
-                title: "Product",
-                body: "mintonix.io ships per-shot 3D replays showing each shot's speed, height, net clearance and landing location, cutting viewing time 68% (1:25:20 to 27:29). Shot-pattern analytics (common responses, rally-ending rates) are shown only at 8+ occurrences for reliability.",
+                title: 'Identify strokes and patterns',
+                summary: 'I use the shuttle’s speed, height and direction to classify each shot, then count how each player responds.',
+                reason: 'Axelsen usually answered a lift with a smash. Knowing that helps Shi prepare early. His lift stayed in the air for 2.33 seconds, and Axelsen’s smash reached the floor in just half a second.',
+                note: 'My gradient-boosted classifier reached 81% accuracy across 11 shot types, compared with 75% for the BST baseline. I show a pattern only after at least eight examples. The shot viewer reports the model’s probability for each call.',
             },
         ],
     },
     {
-        id: "frc",
-        name: "FRC Team 2872 & FTC Team 26427",
-        type: "Robotics · Lead Programmer & Captain",
-        date: "November 2022 – June 2026",
-        tech: ["Java", "WPILib", "AdvantageKit", "PathPlanner", "Sleipnir", "PhotonVision", "Orange Pi 5"],
-        image: "/projects/robotics.png",
-        summary:
-            "Led programming for 4 FRC seasons and the founding FTC season: on-robot vision, driverless pickup, shot optimization and a graph-based state machine.",
-        highlights: [
-            "Developed 6D AprilTag localization & game-piece recognition on Arducam OV9281 & Orange Pi 5, enabling fully autonomous play",
-            "Clustered field-projected detections with DBSCAN & EMA tracking (8-frame miss tolerance), enabling driverless pickup",
-            "Solved min-flight-time shots in Sleipnir (RK4, entry-angle limits) into a 146-entry table, enabling real-time aiming",
-            "Designed a 22-state graph state machine with BFS routing, coordinating three mechanisms without collisions",
+        id: 'frc',
+        name: 'FRC Team 2872 & FTC Team 26427',
+        shortName: 'FIRST Robotics',
+        type: 'Robotics · Lead programmer & captain',
+        date: 'November 2022 – June 2026',
+        tech: ['Java', 'WPILib', 'AdvantageKit', 'PathPlanner', 'Sleipnir', 'PhotonVision', 'Orange Pi 5'],
+        image: '/projects/robotics.png',
+        imageAlt: 'Team 2872’s competition robot in the workshop',
+        caption: 'Four seasons programming the Wheatley CyberCats’ robots, from a cone gripper to a turret that aims on the move.',
+        summary: 'I led programming for four seasons with the Wheatley CyberCats. Our robots went from placing a single cone to aiming a turret while driving.',
+        externalUrl: 'https://github.com/WheatleyRobotics/',
+        seasons: [
+            {
+                year: 2026,
+                game: 'Rebuilt',
+                title: 'Whirlpool',
+                image: '/projects/frc/rebuilt.webp',
+                alt: 'Whirlpool, Team 2872’s 2026 robot with a rotating shooter and a clear hopper full of yellow fuel balls',
+                repo: 'Rebuilt',
+                result: 'Creativity Award',
+                features: [
+                    ['Fuel collection', 'The intake pivots down to the floor, where a spinning roller sweeps yellow balls into the hopper. A feedback loop adjusts motor power to keep the roller up to speed when several balls arrive at once.'],
+                    ['Route planning', 'My software maps the balls in each camera image onto the field, then ranks nearby groups by size and distance. For example, four balls beat three even if the larger group is two metres farther away.'],
+                    ['Shooting on the move', 'When Whirlpool drives right, the ball carries that sideways motion with it. My code subtracts the shooter’s velocity from the target launch velocity, making the turret aim slightly left so the driver can keep moving.'],
+                ],
+            },
+            {
+                year: 2025,
+                game: 'Reefscape',
+                title: 'Orca',
+                image: '/projects/frc/orca.webp',
+                alt: 'Orca’s tall elevator and transparent intake funnel above red 2872 bumpers',
+                repo: 'Reefscape',
+                result: 'Innovation in Control Award',
+                features: [
+                    ['Reef alignment', 'Orca used its cameras to locate itself relative to AprilTags, square markers on the field. Its swerve drive let each wheel steer independently, so Orca could slide sideways to line up with a branch while facing the reef.'],
+                    ['Four scoring levels', 'A funnel guided each plastic tube, called coral, into a pivoting dispenser. When the operator chose a level, my code moved the elevator and tilted the dispenser in a sequence that kept both clear of the intake.'],
+                    ['Algae pickup', 'A floor roller fed large balls called algae into the gripper. Orca could also pull balls off the reef, where a sustained rise in motor current told the software the gripper had caught one.'],
+                    ['Endgame climb', 'A motorized winch lifted Orca off the floor at the end of the match. An 80-amp current limit controlled how hard the motor could pull under the robot’s full weight.'],
+                ],
+            },
+            {
+                year: 2024,
+                game: 'Crescendo',
+                title: 'Staccato',
+                image: '/projects/frc/staccato.webp',
+                alt: 'Staccato on a stand in the pit with its angled shooter and red 2872 bumpers',
+                repo: 'Crescendo',
+                features: [
+                    ['Automatic pickup', 'A camera tracked the foam ring, called a note, and my code steered Staccato toward it. When a sensor inside the feeder detected the note, the rollers stopped, leaving it ready to shoot.'],
+                    ['Vision-guided shots', 'Staccato calculated its distance to the goal from its estimated field position. A motor turned a threaded shaft called a lead screw to tilt the flywheel shooter to the right angle for that distance.'],
+                    ['Stage climb', 'The operator controlled the left and right climbing motors with separate joysticks. That let them adjust each side to catch the sloping chain under the stage, then lift Staccato off the floor.'],
+                ],
+            },
+            {
+                year: 2023,
+                game: 'Charged Up',
+                title: 'Skeeter',
+                image: '/projects/frc/skeeter.webp',
+                alt: 'Skeeter’s extended arm and red claw above its blue 2872 bumpers',
+                repo: 'ChargedUp',
+                result: 'Regional finalist · Quality Award',
+                features: [
+                    ['Six-motor tank drive', 'On each side of Skeeter, two Falcon motors followed a third motor’s commands. Driving both sides forward powered the robot up the ramp. Reversing one side let it turn in place.'],
+                    ['Cone and cube placement', 'A pneumatic claw used compressed air to grip cones and cubes. To place a cone on the highest peg, my code waited for position sensors on both the arm and elevator to confirm they were in place before releasing it.'],
+                    ['Automatic balancing', 'A navX sensor measured Skeeter’s tilt on the rocking platform. The steeper the tilt, the faster Skeeter drove to shift its weight. As the platform approached level, the robot slowed down.'],
+                ],
+            },
         ],
-        externalUrl: "https://github.com/WheatleyRobotics/",
         details: [
             {
-                title: "Overview",
-                body: "I led programming for FRC Team 2872 for 4 seasons and for the founding season of FTC Team 26427. Awards: Dean's List Semifinalist 2025, Innovation in Control 2025, Creativity 2026, Regional 1st Place 2023 and Quality 2023.",
+                title: 'FTC Team 26427',
+                paragraphs: [
+                    'I led programming for Team 26427’s first season in the FIRST Tech Challenge. I used a Limelight camera to align the robot and odometry to keep track of the direction to the target. I fit flywheel speed and hood angle to shooting distance so the driver could aim from different positions.',
+                ],
             },
             {
-                title: "Vision & localization",
-                body: "I developed 6D AprilTag localization and game-piece recognition on an Arducam OV9281 and Orange Pi 5, enabling fully autonomous play.",
-            },
-            {
-                title: "Driverless pickup",
-                body: "Detections are projected to the field with a pinhole model, clustered with DBSCAN and tracked with EMA centroids (8-frame miss tolerance). Clusters are scored by ball count against distance across 3 field zones, so the robot picks the best pickup target. A simulated camera (640x480, 63° FOV, pixel noise, 2–40% dropout) let us test pickup without the robot.",
-            },
-            {
-                title: "Shooting on the move",
-                body: "I wrote a trajectory vector generator with nonlinear-drag shot solving and velocity correction. Min-flight-time shots are solved in Sleipnir (RK4, entry-angle limits) into a 146-entry lookup table for real-time aiming, and a drag model fit to real flywheel exit speeds calibrates the solver to the real robot.",
-            },
-            {
-                title: "Graph-based state machine",
-                body: "I designed a 22-state graph state machine with BFS routing, coordinating three mechanisms without collisions.",
-            },
-            {
-                title: "Autos & FTC",
-                body: "A dashboard auto builder (up to 4 scores, elevator pre-raised by path time) lets the team change autos without code. On FTC I programmed Limelight auto-align, odometry auto-aim and distance-fit RPM and hood angle for auto-aimed shots across distances.",
-            },
-            {
-                title: "Cyberbot",
-                body: "I launched Cyberbot, a Java Discord bot on Cloudflare R2 that merges pit and match scouting with Statbotics EPA and The Blue Alliance data.",
+                title: 'Scouting between matches',
+                paragraphs: [
+                    'I built Cyberbot, a Java Discord bot, to bring the scouting team’s pit notes and match observations together with Statbotics EPA and The Blue Alliance data. The team could look up a robot’s capabilities alongside its match history in the same conversation.',
+                ],
             },
         ],
     },
     {
-        id: "drvn",
-        name: "DRVN",
-        type: "Sports Logging & Journaling App",
-        date: "April 2024",
-        tech: ["React Native", "Expo", "TypeScript", "Supabase", "OpenCV", "Backblaze"],
-        image: "/projects/drvn.jpg",
-        imageFit: "contain",
-        summary:
-            "An iOS and Android app for athlete logging and journaling, with LLM weakness analysis, goal planning and graph-based friend suggestions.",
-        highlights: [
-            "Shipped an iOS/Android app to Cornell players & former national-team athletes, who have recorded 131 logs",
-            "Built LLM weakness analysis & goal planning plus graph-based friend suggestions",
-        ],
+        id: 'drvn',
+        name: 'DRVN',
+        type: 'Mobile development · Sports journaling',
+        date: 'April 2024',
+        tech: ['React Native', 'Expo', 'TypeScript', 'Supabase', 'OpenCV', 'Backblaze'],
+        image: '/projects/drvn.jpg',
+        imageAlt: 'DRVN screens for entering a training session, reviewing trends and sharing a log with friends',
+        caption: 'An iOS and Android training journal that turns athletes’ reflections into practice goals.',
+        summary: 'I built DRVN so athletes could record what happened at practice, see which problems kept coming back and decide what to work on next.',
         details: [
             {
-                title: "Overview",
-                body: "DRVN is an iOS and Android app for athletes to log training and get structured feedback. It is used by Cornell players and former national-team athletes, who have recorded 131 logs so far.",
+                title: 'What to remember after practice',
+                paragraphs: [
+                    '“My backhand kept floating long” is a useful note to have before the next session. A week later, it helps to know whether that happened during drills, a match or a lesson with a coach.',
+                    'In DRVN, athletes can tag the type of session and the techniques they worked on, rate effort and enjoyment separately, and write a longer reflection. The tags make sessions comparable. The reflection captures the specific thing the athlete felt or observed.',
+                ],
             },
             {
-                title: "LLM weakness analysis & goal planning",
-                body: "I built an LLM pipeline that turns an athlete's logs into weakness analysis and goal planning, with prompts, context and post-processing kept separate so each can change without rewriting the app.",
+                title: 'Turning observations into a goal',
+                paragraphs: [
+                    'A single entry gives a snapshot. Several entries can show a pattern. I built a language-model workflow that reads training logs, identifies recurring weaknesses and helps the athlete plan goals.',
+                    'For example, if several entries mention missing long on the backhand, a useful practice goal would be to track depth during the next backhand drill. The athlete can then write down what changed and compare it with earlier sessions.',
+                    'I kept the code that gathers journal entries separate from the prompts and the code that formats the result. That lets me change the feedback an athlete sees without changing how they log a session.',
+                ],
             },
             {
-                title: "Graph-based friend suggestions",
-                body: "Friend suggestions come from graph connectivity between athletes rather than popularity ranking.",
+                title: 'Finding training partners',
+                paragraphs: [
+                    'Athletes can share a session with their circle and give each other props. I used the connections between athletes to suggest friends. A player connected to someone you already train with can surface even with a small following.',
+                ],
             },
             {
-                title: "Release pipeline",
-                body: "A CI/CD pipeline handles over-the-air updates and automatic builds for the Expo app.",
+                title: 'Getting updates onto two platforms',
+                paragraphs: [
+                    'I shipped the app on iOS and Android with React Native and Expo. My release pipeline handles automatic builds and over-the-air updates, so compatible changes can reach both platforms between store releases.',
+                    'Players at Cornell and former national-team athletes are among the people who have used DRVN. Together, users have recorded 131 training logs.',
+                ],
             },
         ],
     },
     {
-        id: "fractal",
-        name: "Fractal",
-        type: "Internal Dev Tool",
-        date: "2026",
-        tech: ["Next.js", "Tailwind CSS", "Radix UI"],
-        summary:
-            "A staged agentic development workspace, from idea to monitoring, where an agent clarifies intent before a coding agent builds.",
-        highlights: [
-            "Built an internal staged workspace (idea to monitoring) where an agent clarifies intent before a coding agent builds",
-        ],
-        externalUrl: "https://github.com/Kouyang07/fractal",
+        id: 'fractal',
+        name: 'Fractal',
+        type: 'Developer tools',
+        date: '2026',
+        tech: ['Next.js', 'Tailwind CSS', 'Radix UI'],
+        caption: 'A local workspace where I can refine a feature with one agent and hand the design to a coding agent.',
+        summary: 'I built Fractal to keep a feature’s original intent, design decisions, code changes and release plan together as it moves between me and different AI agents.',
+        externalUrl: 'https://github.com/Kouyang07/fractal',
         details: [
             {
-                title: "Overview",
-                body: "Fractal is an internal workspace that takes a feature through stages from idea to monitoring. An agent first clarifies intent with me, and only then does a coding agent build it.",
+                title: 'What does “done” mean?',
+                paragraphs: [
+                    'Take a request like “let me export a training log.” It leaves a few questions open. Is the export for one session or an entire season? Does it include private reflections? Is the reader a coach or another app?',
+                    'Fractal starts with a conversation about the idea. An agent asks questions and records the answers in a document I can review. I can accept it, put it aside or reject it. Accepting an idea gives the design agent a concrete starting point.',
+                ],
+            },
+            {
+                title: 'Passing a design to the coding agent',
+                paragraphs: [
+                    'I split the workflow into five stages. Each produces a document that the next stage can read. The idea becomes a design, the design leads to an implementation report, and that report informs the shipping and monitoring plans.',
+                    'The coding agent works from the approved design. Fractal streams its activity into the workspace and saves the run locally. If I come back later, I can compare what the agent did with the version of the design it received.',
+                ],
+            },
+            {
+                title: 'Keeping a reliable local record',
+                paragraphs: [
+                    'I store each feature in its own directory, with separate files for conversations, decisions and agent runs. During a busy run, activity events can arrive faster than the filesystem needs to record them. I batch updates over 250-millisecond intervals and serialize writes per run so an older update can’t overwrite a newer one.',
+                ],
+            },
+            {
+                title: 'Following a feature after release',
+                paragraphs: [
+                    'I can approve a shipping plan and leave the feature there until it actually ships. Marking it shipped creates a monitoring plan. Fractal can then check logs or run commands at intervals and save the latest result. I can extend the observation period or close the feature when I’m satisfied.',
+                ],
             },
         ],
     },
 ];
 
 export function getProjectById(id) {
-    return notableProjects.find((project) => project.id === id) ?? null;
+    return notableProjects.find(project => project.id === id) ?? null;
 }
 
 export function getAllProjectIds() {
-    return notableProjects.map((project) => project.id);
+    return notableProjects.map(project => project.id);
 }

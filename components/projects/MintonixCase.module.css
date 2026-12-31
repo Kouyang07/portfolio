@@ -1,0 +1,129 @@
+.intro {
+    display: grid;
+    grid-template-columns: 42% 1fr;
+    align-items: center;
+    gap: 4%;
+}
+.lead p {
+    font-size: clamp(18px, 1.48vw, 22px);
+    line-height: 1.5;
+    letter-spacing: -.022em;
+    color: var(--soft);
+    text-wrap: pretty;
+}
+.lead a, .caption a, .steps summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 540;
+    color: var(--ink);
+}
+.lead a { margin-top: 14px; }
+.lead a:hover, .caption a:hover, .steps summary:hover { color: var(--orange); }
+.viewer {
+    width: 100%;
+    height: clamp(705px, 80svh, 820px);
+    display: block;
+    border: 0;
+    border-radius: 18px;
+    background: #0c0d0f;
+}
+.caption {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--muted);
+}
+.caption a { flex: none; }
+.workflow, .scale {
+    padding-top: 48px;
+    border-top: 1px solid var(--line);
+}
+.workflow.workflow { margin-top: 56px; }
+.workflow.workflow h2 {
+    font-size: clamp(32px, 3.4vw, 48px);
+    margin-bottom: 12px;
+    letter-spacing: -.05em;
+}
+.workflow .context { max-width: 63ch; margin: 0 0 38px; }
+.context a { text-decoration: underline; text-underline-offset: 3px; }
+.context a:hover { color: var(--orange); }
+.steps > li {
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0, 1fr) 46%;
+    gap: 7%;
+}
+.explanation { position: relative; padding-left: 50px; }
+.steps > li + li {
+    border-top: 1px solid var(--line);
+    margin-top: 36px;
+    padding-top: 36px;
+}
+.number {
+    position: absolute;
+    left: 0;
+    margin-top: .3em;
+    font: 500 15px var(--mono);
+    color: var(--muted);
+}
+.number::before {
+    content: '';
+    display: inline-block;
+    background: var(--orange);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    margin: 0 6px 3px 0;
+}
+.steps h3 { font-size: clamp(21px, 1.8vw, 25px); }
+.workflow .explanation p {
+    margin-top: 10px;
+    font-size: 16px;
+    line-height: 1.6;
+}
+.workflow .explanation strong {
+    font-weight: 580;
+    color: var(--ink);
+    margin-right: .28em;
+}
+.steps summary {
+    margin-top: 13px;
+    font-size: 14px;
+    list-style: none;
+    cursor: pointer;
+}
+.steps summary::-webkit-details-marker { display: none; }
+.steps details[open] svg { transform: rotate(45deg); }
+.workflow .steps details p {
+    padding: 14px 18px;
+    background: var(--tint);
+    border-radius: 10px;
+    font-size: 15px;
+}
+.scale p { max-width: 70ch; }
+
+@media (max-width: 1050px) {
+    .steps > li { gap: 4%; }
+    .explanation { padding-left: 39px; }
+}
+@media (max-width: 900px) {
+    .intro { grid-template-columns: 1fr; gap: 18px; }
+    .steps > li { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+    .steps figure { width: 100%; max-width: 560px; justify-self: center; }
+    .viewer { height: clamp(740px, 110vw, 900px); }
+}
+@media (max-width: 600px) {
+    .viewer { height: clamp(690px, 92svh, 775px); border-radius: 12px; width: calc(100% + 6vw); margin-inline: -3vw; }
+    .caption { align-items: start; flex-direction: column; gap: 6px; }
+    .workflow.workflow { margin-top: 32px; }
+    .workflow, .scale { padding-top: 32px; }
+    .explanation { padding-left: 0; }
+    .number { font-size: 13px; }
+    .steps h3 { padding-left: 36px; }
+    .workflow .context { margin-bottom: 28px; }
+}
