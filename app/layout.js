@@ -6,6 +6,7 @@ import '../styles/globals.css';
 
 export const metadata = {
     title: 'Kaicheng Ouyang',
+    icons: { icon: '/icon.svg' },
     description:
         'U-M computer science student building Mintonix (3D reconstruction for badminton), robotics software, and mobile and web apps.',
 };
